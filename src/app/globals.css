@@ -1,0 +1,271 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* iGA Charity Tournament 2027, ported from the approved index.html design.
+   This file holds only shared styles: tokens, base elements and the classes used by more than one
+   section. Section-specific styles live as Tailwind classes in each component.
+   VOICE  a charity matchday, energetic but credible
+   IDEA   a matchday programme: pitch lines, kit numbers, a fixture board
+   COLOUR white ground, deep green dominant, green support, lime accent
+   TYPE   Anton headlines, Barlow Condensed 800 display, Barlow text */
+@theme {
+  --color-ink: #10241a;
+  --color-deep: #1a3a28;
+  --color-green: #169f40;
+  --color-lime: #bed630;
+  --color-mist: #f1f7ec;
+  --color-line: #dfe8dc;
+  --color-muted: #4a5d52;
+  --color-team-red: #c8202f;
+  --color-team-black: #151515;
+
+  --font-sans: var(--font-barlow), system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), Impact, sans-serif;
+  --font-headline: var(--font-anton), var(--font-barlow-condensed), Impact, sans-serif;
+  --font-wide: var(--font-archivo), var(--font-sans);
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+}
+
+@layer base {
+  html {
+    /* smooth scrolling is handled by Lenis (components/SmoothScroll.tsx) */
+    scroll-padding-top: 72px;
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font: 17px/1.55 var(--font-sans);
+    margin: 0;
+    overflow-x: clip;
+  }
+  * {
+    min-width: 0;
+  }
+  a {
+    color: inherit;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-headline);
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    line-height: 1.04;
+    text-transform: uppercase;
+  }
+  h2 {
+    font-size: clamp(34px, 4.6vw, 52px);
+    color: var(--color-deep);
+  }
+  h3 {
+    font-size: 26px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-green);
+    outline-offset: 3px;
+  }
+}
+
+/* Shared building blocks used across sections */
+@layer components {
+  /* page width and section spacing */
+  .wrap {
+    max-width: 1500px; /* page width on xl screens; narrower screens are limited by the side padding */
+    margin: 0 auto;
+  }
+  .band {
+    padding-block: clamp(44px, 6vw, 88px);
+    padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
+    padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
+  }
+  /* keeps "iGA" in its own case inside uppercase headings */
+  .nt {
+    text-transform: none;
+    font-style: normal;
+  }
+  .skip {
+    position: absolute;
+    left: -999px;
+  }
+  .skip:focus {
+    left: 16px;
+    top: 16px;
+    background: var(--color-lime);
+    padding: 8px 12px;
+    z-index: 60;
+  }
+
+  /* small label above a heading; .eyebrow-light on dark or green backgrounds */
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px;
+    font: 700 13px/1.2 var(--font-sans);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-green);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    background: var(--color-lime);
+    flex: none;
+  }
+  .eyebrow-light {
+    color: var(--color-lime);
+  }
+  .eyebrow-light::before {
+    background: #fff;
+  }
+
+  /* section head: title left, intro right */
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .head > p {
+    max-width: 30em;
+    color: var(--color-muted);
+  }
+
+  /* two columns: copy beside an image or panel */
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+  }
+  .split p + p {
+    margin-top: 14px;
+  }
+  .split .copy p {
+    color: var(--color-muted);
+  }
+  .split h2 {
+    margin-bottom: 20px;
+  }
+  @media (max-width: 820px) {
+    .split {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* buttons: .pri, .sec, .lime, and .sec-light for dark or green backgrounds */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font: 700 17px/1 var(--font-sans);
+    text-decoration: none;
+    border: 2px solid transparent;
+    white-space: nowrap;
+  }
+  .btn.pri {
+    background: var(--color-green);
+    color: #fff;
+  }
+  .btn.pri:hover {
+    background: var(--color-deep);
+  }
+  .btn.sec {
+    border-color: var(--color-deep);
+    color: var(--color-deep);
+  }
+  .btn.sec:hover {
+    background: var(--color-mist);
+  }
+  .btn.sec-light {
+    border-color: rgba(255, 255, 255, 0.7);
+    color: #fff;
+  }
+  .btn.sec-light:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .btn.lime {
+    background: var(--color-lime);
+    color: var(--color-deep);
+  }
+  .btn.lime:hover {
+    background: #d3ea4a;
+  }
+  .ctas {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+
+  /* status labels */
+  .tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #fff6c7;
+    color: #5b4a00;
+    font: 600 12px/1.4 var(--font-sans);
+    font-style: normal;
+    vertical-align: middle;
+  }
+  .pill {
+    display: inline-block;
+    background: #fff6c7;
+    color: #5b4a00;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  /* the round "iGA" badge with the tournament name (header and footer) */
+  .mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font: 800 22px/1 var(--font-display);
+    color: var(--color-deep);
+  }
+  .mark i {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--color-deep);
+    display: grid;
+    place-items: center;
+    color: var(--color-lime);
+    font-style: normal;
+    font-size: 15px;
+    flex: none;
+  }
+  .mark-light {
+    color: #fff;
+  }
+  .mark-light i {
+    background: var(--color-lime);
+    color: var(--color-deep);
+  }
+  @media (max-width: 480px) {
+    .mark {
+      font-size: 18px;
+    }
+  }
+}
+
