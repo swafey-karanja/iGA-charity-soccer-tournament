@@ -1,7 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Hero from "@/components/sections/Hero";
-import Countdown from "@/components/sections/Countdown";
 import About from "@/components/sections/About";
 import Teams from "@/components/sections/Teams";
 import Causes from "@/components/sections/Causes";
@@ -19,7 +18,6 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
-        <Countdown />
         <About />
         <Teams />
         <Causes />

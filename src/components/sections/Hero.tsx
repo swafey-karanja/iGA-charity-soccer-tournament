@@ -1,91 +1,86 @@
 import Image from "next/image";
+import Clock from "@/components/Clock";
 import { EVENT } from "@/content/event";
-import { HERO_INSET_PHOTO, HERO_PHOTO } from "@/content/gallery";
+import { HERO_PHOTO } from "@/content/gallery";
 
-/** Round lime badge with the match date and text running around its edge. */
-function DateBadge() {
-  return (
-    <div
-      role="img"
-      aria-label={`Match day: ${EVENT.dateLong}, ${EVENT.city}`}
-      className="absolute top-[clamp(40px,7%,64px)] -right-3 grid size-[clamp(112px,11vw,150px)] place-items-center rounded-full bg-lime text-deep shadow-[0_10px_30px_rgba(16,36,26,.25)] max-[820px]:right-3"
-    >
-      <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 size-full">
-        <defs>
-          <path id="badge-ring" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0" />
-        </defs>
-        <text className="fill-deep font-sans text-[8.4px] font-bold tracking-[.22em] uppercase">
-          <textPath href="#badge-ring">Thursday · Matchday · {EVENT.city} ·</textPath>
-        </text>
-      </svg>
-      <div className="text-center leading-none">
-        <span className="block font-display text-[clamp(30px,3vw,42px)] font-extrabold">6</span>
-        <span className="mt-1 block font-display text-[clamp(13px,1.2vw,16px)] font-bold tracking-wide uppercase">
-          May 27
-        </span>
-      </div>
-    </div>
-  );
-}
+const DETAILS = [
+  { label: "Venue", value: `${EVENT.venue}, ${EVENT.city}` },
+  { label: "Format", value: `${EVENT.format.replace(", ", " · ")}` },
+  { label: "Summit", value: "4 to 6 May, Sarit Expo Centre" },
+];
 
 export default function Hero() {
   return (
-    <section id="top" className="band bg-white pt-[clamp(36px,5vw,72px)]">
-      <div className="wrap grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] items-center gap-[clamp(32px,5vw,72px)] max-[820px]:grid-cols-1">
-        <div>
-          <p className="eyebrow">Charity football tournament · {EVENT.city}</p>
-          <h1 className="text-[clamp(60px,9vw,128px)] text-deep">
-            <i className="nt">iGA</i> Charity<span className="block text-green">Tournament 2027</span>
+    <section
+      id="top"
+      className="band relative flex min-h-[min(100svh,980px)] items-stretch overflow-hidden bg-deep pt-[clamp(120px,14vw,160px)] pb-[clamp(56px,7vw,96px)] text-white"
+    >
+      <Image
+        src={HERO_PHOTO.src}
+        alt={HERO_PHOTO.alt}
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
+        style={{ objectPosition: HERO_PHOTO.position }}
+      />
+      {/* deep-green wash so the text stays readable */}
+      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,rgba(20,44,30,.86)_0%,rgba(20,44,30,.72)_50%,rgba(20,44,30,.55)_100%)]" />
+
+      <div className="wrap relative grid w-full grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-[clamp(32px,5vw,80px)] max-[900px]:grid-cols-1">
+        <div className="self-center">
+          <p className="mb-4 text-[15px] font-semibold text-lime">
+            iGaming AFRIKA Summit {EVENT.dateLong.slice(-4)} · Final day
+          </p>
+          <h1 className="text-[clamp(56px,8vw,112px)] text-white">
+            <i className="nt">iGA</i> Charity<span className="block">Tournament 2027</span>
           </h1>
-          <p className="mt-[22px] max-w-[32em] text-[19px] text-muted">
+          <p className="mt-6 max-w-[30em] text-[19px] text-white/85">
             A day of seven-a-side football in {EVENT.city} that brings former national-team players, coaches and iGA
             Summit delegates onto one pitch to raise funds for water, education and health projects.
           </p>
-          <div className="ctas">
-            <a className="btn group bg-deep text-white hover:bg-green" href="#partners">
+          <div className="ctas mt-8">
+            <a className="btn group lime text-[18px]" href="#partners">
               Become a partner
-              <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5">
-                <path
-                  d="M3 8h10M9 4l4 4-4 4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
+              <svg viewBox="0 0 16 16" aria-hidden="true" className="size-5 transition-transform group-hover:translate-x-0.5">
+                <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
-            <a className="btn sec" href="#matchday">
-              Matchday details
+            <a className="btn sec-light text-[18px]" href="#teams">
+              Meet the teams
             </a>
           </div>
         </div>
 
-        {/* photo stack: arched main photo, date badge, inset photo */}
-        <div className="relative max-[820px]:mx-auto max-[820px]:w-full max-[820px]:max-w-[520px]">
-          <div className="relative aspect-[3/4] overflow-hidden [border-radius:clamp(120px,14vw,220px)_clamp(120px,14vw,220px)_24px_24px] max-[820px]:aspect-[4/5]">
-            <Image
-              src={HERO_PHOTO.src}
-              alt={HERO_PHOTO.alt}
-              fill
-              priority
-              sizes="(max-width: 820px) 100vw, 45vw"
-              className="object-cover"
-              style={{ objectPosition: HERO_PHOTO.position }}
-            />
+        {/* matchday card with the countdown: pinned to the bottom of the hero, right column */}
+        <aside
+          id="matchday"
+          aria-label="Match day details"
+          className="self-end rounded-[22px] border border-white/15 bg-white/10 p-[clamp(22px,2.6vw,32px)] shadow-[0_20px_50px_rgba(0,0,0,.25)] backdrop-blur-md"
+        >
+          <p className="font-display text-[clamp(40px,4.4vw,56px)] leading-none font-extrabold uppercase">
+            {EVENT.dateShort.replace(" 2027", "")}
+          </p>
+          <p className="mt-2 text-[16px] text-white/80">
+            2027 · Kick-off {EVENT.kickoff} <em className="tag">Proposed</em>
+          </p>
+
+          <div className="mt-6">
+            <Clock targetISO={EVENT.kickoffISO} />
           </div>
-          <DateBadge />
-          <div className="absolute bottom-[clamp(32px,8%,56px)] -left-[clamp(16px,3.5vw,48px)] aspect-square w-[44%] overflow-hidden rounded-[22px] border-[5px] border-white shadow-[0_14px_36px_rgba(16,36,26,.28)] max-[820px]:left-3">
-            <Image
-              src={HERO_INSET_PHOTO.src}
-              alt={HERO_INSET_PHOTO.alt}
-              fill
-              sizes="(max-width: 820px) 45vw, 20vw"
-              className="object-cover"
-              style={{ objectPosition: HERO_INSET_PHOTO.position }}
-            />
-          </div>
-        </div>
+
+          <dl className="m-0 mt-6 grid gap-3 border-t border-white/20 pt-5 text-[15px]">
+            {DETAILS.map((d) => (
+              <div key={d.label} className="flex justify-between gap-4">
+                <dt className="text-white/70">{d.label}</dt>
+                <dd className="m-0 text-right font-semibold">{d.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-5 text-[13px] text-white/65">
+            Venue, kick-off and format are proposed and subject to confirmation.
+          </p>
+        </aside>
       </div>
     </section>
   );

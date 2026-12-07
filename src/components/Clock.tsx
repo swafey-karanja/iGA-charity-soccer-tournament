@@ -23,7 +23,7 @@ export default function Clock({ targetISO }: { targetISO: string }) {
   if (now !== null && now >= target) {
     return (
       <div>
-        <p className="m-0 font-display text-[34px] leading-[1.1] font-extrabold text-lime">
+        <p className="m-0 font-display text-[28px] leading-[1.1] font-extrabold text-lime">
           {now - target < MATCH_DAY_MS
             ? "Match day is here. Enjoy the football."
             : "Thank you to everyone who played and supported in 2027."}
@@ -44,17 +44,17 @@ export default function Clock({ targetISO }: { targetISO: string }) {
     <div
       data-clock
       aria-live="off"
-      className="grid grid-cols-4 gap-2.5 max-[480px]:grid-cols-[1.35fr_1fr_1fr_1fr] max-[480px]:gap-1.5"
+      className="grid grid-cols-4 gap-2 max-[400px]:grid-cols-[1.3fr_1fr_1fr_1fr] max-[400px]:gap-1.5"
     >
       {units.map(([v, label]) => (
         <div
           key={label}
-          className="min-w-[92px] rounded-xl bg-white px-2.5 py-3.5 text-center text-deep max-[820px]:min-w-0 max-[480px]:px-1 max-[480px]:py-2.5"
+          className="rounded-xl border border-white/15 bg-white/10 px-1 py-3 text-center text-white"
         >
-          <b className="block font-display text-[clamp(40px,5vw,60px)] leading-none font-extrabold tabular-nums max-[480px]:text-[34px]">
+          <b className="block font-display text-[clamp(30px,3vw,40px)] leading-none font-extrabold tabular-nums">
             {v}
           </b>
-          <span className="text-[14px] font-semibold text-muted">{label}</span>
+          <span className="mt-1 block text-[12px] font-semibold tracking-wide text-white/70 uppercase">{label}</span>
         </div>
       ))}
     </div>

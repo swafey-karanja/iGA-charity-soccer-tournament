@@ -26,7 +26,7 @@ export default function FinalCta() {
               className="font-wide text-[clamp(36px,4.6vw,62px)] leading-[1.02] font-extrabold tracking-[-0.02em] text-white normal-case [font-stretch:125%]"
             >
               See you on the pitch,{" "}
-              <span className="font-serif text-[1.1em] font-normal tracking-normal text-lime italic [font-stretch:100%]">
+              <span className=" text-[1.1em] font-semibold tracking-normal text-lime italic [font-stretch:100%]">
                 {EVENT.dayMonth}.
               </span>
             </h2>

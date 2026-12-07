@@ -20,9 +20,9 @@ export const PHOTOS: (Photo | null)[] = [
 ];
 
 export const HERO_PHOTO = {
-  src: "/img/p3.jpg",
-  alt: "A player in a red kit strikes the ball on the grass pitch at the 2026 tournament",
-  position: "55% 50%",
+  src: "/img/p5.jpg",
+  alt: "",
+  position: "60% 55%",
 };
 export const HERO_INSET_PHOTO = {
   src: "/img/p6.jpg",
