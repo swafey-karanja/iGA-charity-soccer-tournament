@@ -7,6 +7,7 @@ import Causes from "@/components/sections/Causes";
 import Legacy from "@/components/sections/Legacy";
 import Gallery from "@/components/sections/Gallery";
 import Partners from "@/components/sections/Partners";
+import Register from "@/components/sections/Register";
 import FinalCta from "@/components/sections/FinalCta";
 
 export default function Home() {
@@ -24,6 +25,7 @@ export default function Home() {
         <Legacy />
         <Gallery />
         <Partners />
+        <Register />
         <FinalCta />
       </main>
       <Footer />

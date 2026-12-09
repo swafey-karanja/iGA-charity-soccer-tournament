@@ -17,8 +17,11 @@ export default function Teams() {
         </div>
         <div className="grid grid-cols-4 gap-4 max-[980px]:grid-cols-2 max-[480px]:grid-cols-1">
           {TEAMS.map((t) => (
-            <article key={t.name} className="rounded-2xl border border-line bg-white p-[22px]">
-              <svg viewBox="-70 -60 140 120" aria-hidden="true" className="mb-3.5 block h-[150px] w-full">
+            <article
+              key={t.name}
+              className="rounded-2xl border border-line bg-white p-[22px] max-[480px]:grid max-[480px]:grid-cols-[92px_minmax(0,1fr)] max-[480px]:items-center max-[480px]:gap-x-4 max-[480px]:p-4"
+            >
+              <svg viewBox="-70 -60 140 120" aria-hidden="true" className="mb-3.5 block h-[150px] w-full max-[480px]:row-span-3 max-[480px]:mb-0 max-[480px]:h-[86px]">
                 <Shirt
                   fill={t.fill}
                   trim={t.trim}
@@ -31,7 +34,7 @@ export default function Teams() {
                 <i className="size-3.5 flex-none rounded-full border border-[#9aa79f]" style={{ background: t.fill }} />
                 {t.colour} kit · Swahili for {t.meaning}
               </div>
-              <p className="mt-3 border-t border-line pt-3 text-[15px] text-muted">Squad: to be announced</p>
+              <p className="mt-3 border-t border-line pt-3 text-[15px] text-muted max-[480px]:mt-2 max-[480px]:pt-2">Squad: to be announced</p>
             </article>
           ))}
         </div>

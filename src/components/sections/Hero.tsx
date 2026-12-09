@@ -6,7 +6,7 @@ import { HERO_PHOTO } from "@/content/gallery";
 const DETAILS = [
   { label: "Venue", value: `${EVENT.venue}, ${EVENT.city}` },
   { label: "Format", value: `${EVENT.format.replace(", ", " · ")}` },
-  { label: "Summit", value: "4 to 6 May, Sarit Expo Centre" },
+  { label: "Summit", value: EVENT.summitShort },
 ];
 
 export default function Hero() {
@@ -32,21 +32,21 @@ export default function Hero() {
           <p className="mb-4 text-[15px] font-semibold text-lime">
             iGaming AFRIKA Summit {EVENT.dateLong.slice(-4)} · Final day
           </p>
-          <h1 className="text-[clamp(56px,8vw,112px)] text-white">
-            <i className="nt">iGA</i> Charity<span className="block">Tournament 2027</span>
+          <h1 className="text-[clamp(52px,7vw,104px)] max-w-2xl text-white">
+            <i className="nt">iGA</i> Charity Soccer<span className="block">Tournament 2027</span>
           </h1>
-          <p className="mt-6 max-w-[30em] text-[19px] text-white/85">
+          <p className="mt-6 max-w-[30em] text-[19px] text-white/85 max-[480px]:text-[17px]">
             A day of seven-a-side football in {EVENT.city} that brings former national-team players, coaches and iGA
             Summit delegates onto one pitch to raise funds for water, education and health projects.
           </p>
           <div className="ctas mt-8">
-            <a className="btn group lime text-[18px]" href="#partners">
+            <a className="btn group lime text-[18px] max-[480px]:text-[17px]" href="#partners">
               Become a partner
               <svg viewBox="0 0 16 16" aria-hidden="true" className="size-5 transition-transform group-hover:translate-x-0.5">
                 <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
-            <a className="btn sec-light text-[18px]" href="#teams">
+            <a className="btn sec-light text-[18px] max-[480px]:text-[17px]" href="#teams">
               Meet the teams
             </a>
           </div>

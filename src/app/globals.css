@@ -31,6 +31,32 @@
     /* smooth scrolling is handled by Lenis (components/SmoothScroll.tsx) */
     scroll-padding-top: 72px;
   }
+
+  /* themed page scrollbar: deep-green thumb on a mist track, green on hover, lime while dragging.
+     Chrome, Edge and Safari use the ::-webkit-scrollbar rules; Firefox uses scrollbar-color. */
+  html::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  html::-webkit-scrollbar-track {
+    background: var(--color-mist);
+  }
+  html::-webkit-scrollbar-thumb {
+    background: var(--color-deep);
+    border: 3px solid var(--color-mist);
+    border-radius: 999px;
+  }
+  html::-webkit-scrollbar-thumb:hover {
+    background: var(--color-green);
+  }
+  html::-webkit-scrollbar-thumb:active {
+    background: var(--color-lime);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: var(--color-deep) var(--color-mist);
+    }
+  }
   body {
     background: #fff;
     color: var(--color-ink);
@@ -66,7 +92,12 @@
     color: var(--color-deep);
   }
   h3 {
-    font-size: 26px;
+    font-size: clamp(22px, 1.2vw + 17px, 26px);
+  }
+  @media (max-width: 480px) {
+    body {
+      font-size: 16px;
+    }
   }
   :focus-visible {
     outline: 3px solid var(--color-green);
@@ -265,6 +296,16 @@
   @media (max-width: 480px) {
     .mark {
       font-size: 18px;
+    }
+    /* phones: slightly smaller buttons with a full 48px tap height; button rows go full width */
+    .btn {
+      min-height: 48px;
+      padding: 0 18px;
+      font-size: 17px;
+    }
+    .ctas > .btn {
+      flex: 1 1 100%;
+      justify-content: center;
     }
   }
 }

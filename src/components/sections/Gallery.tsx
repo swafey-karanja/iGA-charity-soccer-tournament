@@ -28,7 +28,7 @@ export default function Gallery() {
             <p className="eyebrow">On the pitch</p>
             <h2>Scenes from 2026.</h2>
           </div>
-          <p>The first iGA Charity Tournament at Goan Gymkhana on 6 May 2026, from kick-off to the trophy lift.</p>
+          <p>The first iGA Charity Soccer Tournament at Goan Gymkhana on 6 May 2026, from kick-off to the trophy lift.</p>
         </div>
         <div className="grid auto-rows-[clamp(150px,17vw,220px)] grid-cols-4 gap-3 max-[720px]:auto-rows-[150px] max-[720px]:grid-cols-2">
           {PHOTOS.map((p, i) => (

@@ -1,12 +1,6 @@
 import Image from "next/image";
-import { EVENT } from "@/content/event";
+import { EVENT, SUMMIT_STATS } from "@/content/event";
 import { LEGACY_PHOTO } from "@/content/gallery";
-
-const STATS = [
-  { value: "6 May", label: "First tournament, 2026" },
-  { value: EVENT.firstSummitDelegates, label: "Delegates at the 2026 summit" },
-  { value: "Water", label: "Where 2026 proceeds go" },
-];
 
 export default function Legacy() {
   return (
@@ -30,16 +24,16 @@ export default function Legacy() {
           <p className="eyebrow">Our story</p>
           <h2 className="mb-5">Where it all started.</h2>
           <p className="text-muted">
-            On {EVENT.firstTournament} the first iGA Charity Tournament kicked off at {EVENT.venue} in {EVENT.city},
-            closing a summit week that brought more than 3,000 delegates to the city.
+            On {EVENT.firstTournament} the first iGA Charity Soccer Tournament kicked off at {EVENT.venue} in {EVENT.city},
+            closing the first iGA Summit week. The summit figures below are from igasummit.com.
           </p>
           <p className="mt-3.5 text-muted">
             Proceeds from 2026 remain directed to the water and sanitation initiative they were raised for. We will
             report on it separately from the 2027 projects.
           </p>
 
-          <dl className="m-0 mt-7 grid grid-cols-3 gap-5 border-t-[3px] border-deep pt-5 max-[480px]:grid-cols-1 max-[480px]:gap-4">
-            {STATS.map((s) => (
+          <dl className="m-0 mt-7 grid grid-cols-2 gap-x-5 gap-y-6 border-t-[3px] border-deep pt-5">
+            {SUMMIT_STATS.map((s) => (
               <div key={s.label}>
                 <dt className="font-display text-[clamp(34px,3.6vw,46px)] leading-none font-extrabold text-green">
                   {s.value}

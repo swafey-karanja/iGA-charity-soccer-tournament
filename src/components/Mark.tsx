@@ -3,7 +3,7 @@ export default function Mark({ as = "a", light = false }: { as?: "a" | "div"; li
   const className = light ? "mark mark-light mb-3" : "mark";
   const content = (
     <>
-      <i>iGA</i>Charity Tournament 2027
+      <i>iGA</i>Charity Soccer Tournament 2027
     </>
   );
   return as === "a" ? (

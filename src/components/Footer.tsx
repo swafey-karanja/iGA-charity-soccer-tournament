@@ -65,7 +65,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="wrap mt-9 flex flex-wrap justify-between gap-3.5 border-t border-[#2f5a40] pt-[18px] text-[14px]">
-        <span>© 2027 iGA Charity Tournament</span>
+        <span>© 2027 iGA Charity Soccer Tournament</span>
         <span>Venue, kick-off and format are proposed and subject to confirmation.</span>
       </div>
     </footer>

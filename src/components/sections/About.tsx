@@ -37,6 +37,17 @@ const WHY = [
   },
 ];
 
+const PURPOSE = [
+  {
+    label: "Our vision",
+    body: "A gaming industry that leaves every host community healthier, better schooled and with safer water than it found it.",
+  },
+  {
+    label: "Our mission",
+    body: "To bring the industry, former professionals and partners onto one pitch each year, and turn that day into verified, openly reported support for water, education and health projects.",
+  },
+];
+
 export default function About() {
   return (
     <section className="band" id="about">
@@ -44,12 +55,12 @@ export default function About() {
         <div className="copy">
           <p className="eyebrow">
             <span>
-              What is the <span className="nt">iGA</span> Charity Tournament
+              What is the <span className="nt">iGA</span> Charity Soccer Tournament
             </span>
           </p>
           <h2>Football with a bigger purpose.</h2>
           <p>
-            The iGA Charity Tournament is the fundraising and engagement event of the {EVENT.organiser} community.
+            The iGA Charity Soccer Tournament is the fundraising and engagement event of the {EVENT.organiser} community.
             After two busy summit days, delegates, partners and guests swap the conference floor for the pitch.
           </p>
           <p>
@@ -61,6 +72,16 @@ export default function About() {
             The first tournament was played on {EVENT.firstTournament} at {EVENT.venue}, with former professional
             players, coaches, officials and summit delegates.
           </p>
+
+          {/* TODO(owner): confirm the wording of the vision and mission */}
+          <div className="mt-7 grid grid-cols-2 gap-4 max-[1200px]:grid-cols-1 max-[820px]:grid-cols-2 max-[560px]:grid-cols-1">
+            {PURPOSE.map((x) => (
+              <div key={x.label} className="rounded-[14px] border-l-4 border-lime bg-mist px-5 py-4">
+                <h3 className="mb-1.5 text-[22px] text-deep">{x.label}</h3>
+                <p className="m-0 text-[16px] text-muted">{x.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
         <figure className="relative m-0 aspect-[3/2] overflow-hidden rounded-[18px]">
           <Image

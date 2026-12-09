@@ -36,11 +36,11 @@ const barlowCondensed = Barlow_Condensed({
 });
 
 export const metadata: Metadata = {
-  title: "iGA Charity Tournament 2027",
+  title: "iGA Charity Soccer Tournament 2027",
   description:
     "A day of seven-a-side charity football in Nairobi on Thursday 6 May 2027, raising funds for water, education and health projects.",
   openGraph: {
-    title: "iGA Charity Tournament 2027",
+    title: "iGA Charity Soccer Tournament 2027",
     description: "Charity football in Nairobi, Thursday 6 May 2027.",
     images: ["/img/p1.jpg"],
   },

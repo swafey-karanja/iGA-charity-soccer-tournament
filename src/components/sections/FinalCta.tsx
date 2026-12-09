@@ -8,7 +8,7 @@ function ArrowUpRight() {
   );
 }
 
-const cta = "btn group min-h-[54px] px-6 font-wide text-[15px] font-bold";
+const cta = "btn group min-h-[54px] px-6 font-wide text-[15px] font-bold max-[480px]:min-h-12 max-[480px]:w-full max-[480px]:justify-center max-[480px]:text-[14px]";
 
 export default function FinalCta() {
   return (
@@ -26,7 +26,7 @@ export default function FinalCta() {
               className="font-wide text-[clamp(36px,4.6vw,62px)] leading-[1.02] font-extrabold tracking-[-0.02em] text-white normal-case [font-stretch:125%]"
             >
               See you on the pitch,{" "}
-              <span className=" text-[1.1em] font-semibold tracking-normal text-lime italic [font-stretch:100%]">
+              <span className="whitespace-nowrap text-[1.1em] font-semibold tracking-normal text-lime italic [font-stretch:100%]">
                 {EVENT.dayMonth}.
               </span>
             </h2>
@@ -35,14 +35,14 @@ export default function FinalCta() {
               it.
             </p>
           </div>
-          <div className="flex flex-col items-start gap-3.5">
+          <div className="flex flex-col items-start gap-3.5 max-[480px]:items-stretch">
             <a
               href={`mailto:${EVENT.email}`}
-              className="mb-1 border-b-2 border-lime pb-1 font-wide text-[18px] font-bold text-lime no-underline transition-colors hover:border-white hover:text-white"
+              className="mb-1 self-start border-b-2 border-lime pb-1 font-wide text-[18px] max-[480px]:text-[16px] font-bold text-lime no-underline transition-colors hover:border-white hover:text-white"
             >
               {EVENT.email}
             </a>
-            <a className={`${cta} lime`} href={partnerMailto}>
+            <a className={`${cta} lime`} target="_blank" href="mailto:events@igasummit.com">
               Email the partnerships team
               <ArrowUpRight />
             </a>
