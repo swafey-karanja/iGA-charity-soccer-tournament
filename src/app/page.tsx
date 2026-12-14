@@ -21,11 +21,11 @@ export default function Home() {
         <Hero />
         <About />
         <Teams />
-        <Causes />
+        {/*<Causes />*/}
         <Legacy />
         <Gallery />
         <Partners />
-        <Register />
+        {/*<Register />*/}
         <FinalCta />
       </main>
       <Footer />

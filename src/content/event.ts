@@ -43,10 +43,10 @@ export const partnerMailto = `mailto:${EVENT.email}?subject=${encodeURIComponent
 export const NAV = [
   { href: "#about", label: "About" },
   { href: "#teams", label: "Teams" },
-  { href: "#causes", label: "Causes" },
-  { href: "#impact", label: "Impact" },
+  // { href: "#causes", label: "Causes" },
+  { href: "#impact", label: "Our Story" },
   { href: "#gallery", label: "Gallery" },
-  // { href: "#partners", label: "Sponsors" },
-  { href: "#register", label: "Register" },
-  { href: "#contact", label: "Contact" },
+  { href: "#partners", label: "Sponsorship" },
+  // { href: "#register", label: "Register" },
+  // { href: "#contact", label: "Contact" },
 ] as const;

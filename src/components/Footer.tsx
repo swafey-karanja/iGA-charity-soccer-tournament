@@ -9,7 +9,7 @@ const EXPLORE = [
   ["#gallery", "Gallery"],
 ] as const;
 
-const h4 = "mb-3 font-sans text-[18px] leading-none font-bold text-white";
+const h3 = "mb-3 font-sans text-[18px] leading-none font-bold tracking-normal text-white normal-case";
 const ul = "m-0 grid list-none gap-2 p-0";
 const link = "no-underline hover:text-lime";
 
@@ -24,7 +24,7 @@ export default function Footer() {
           </p>
         </div>
         <div>
-          <h4 className={h4}>Explore</h4>
+          <h3 className={h3}>Explore</h3>
           <ul className={ul}>
             {EXPLORE.map(([href, label]) => (
               <li key={href}>
@@ -36,7 +36,7 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <h4 className={h4}>Get involved</h4>
+          <h3 className={h3}>Get involved</h3>
           <ul className={ul}>
             <li>
               <a className={link} href="#partners">
@@ -52,7 +52,7 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <h4 className={h4}>Contact</h4>
+          <h3 className={h3}>Contact</h3>
           <ul className={ul}>
             <li>{EVENT.partnershipsTeam}</li>
             <li>
