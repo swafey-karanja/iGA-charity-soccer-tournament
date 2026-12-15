@@ -47,6 +47,6 @@ export const NAV = [
   { href: "#impact", label: "Our Story" },
   { href: "#gallery", label: "Gallery" },
   { href: "#partners", label: "Sponsorship" },
-  // { href: "#register", label: "Register" },
+  { href: "#register", label: "Register Interest" },
   // { href: "#contact", label: "Contact" },
 ] as const;

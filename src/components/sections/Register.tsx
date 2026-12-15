@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type FocusEvent, type FormEvent } from "react";
 import { EVENT } from "@/content/event";
 import {
   FALLBACK_OPTIONS,
@@ -10,8 +10,8 @@ import {
   type RegistrationOptions,
   type RegistrationPayload,
 } from "@/lib/registration";
+import { validateRegistration, type Kind } from "@/lib/validation";
 
-type Kind = "player" | "partner";
 type Status = "idle" | "sending" | "sent" | "error";
 
 const input =
@@ -79,6 +79,21 @@ export default function Register() {
     e.preventDefault();
     if (status === "sending") return;
     const form = e.currentTarget;
+
+    const invalid = validateRegistration(kind, new FormData(form), options);
+    const names = Object.keys(invalid);
+    if (names.length) {
+      setFieldErrors(invalid);
+      setStatus("error");
+      setError(
+        names.length === 1
+          ? "Please fix the highlighted field."
+          : `Please fix the ${names.length} highlighted fields.`,
+      );
+      (form.elements.namedItem(names[0]) as HTMLElement | null)?.focus();
+      return;
+    }
+
     setStatus("sending");
     setError("");
     setFieldErrors({});
@@ -94,6 +109,25 @@ export default function Register() {
       } else {
         setError("Something went wrong. Please try again.");
       }
+    }
+  }
+
+  /** Re-checks one field when the user leaves it, or as they fix a field already marked wrong. */
+  function recheck(el: EventTarget | null, onlyIfMarked: boolean) {
+    if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement)) return;
+    const field = el.name;
+    if (!field || !el.form || (onlyIfMarked && !fieldErrors[field])) return;
+    // Don't flag an empty field just because the user tabbed past it; submit catches that.
+    if (!onlyIfMarked && el.type !== "checkbox" && el.value.trim() === "") return;
+    const msg = validateRegistration(kind, new FormData(el.form), options)[field];
+    if (msg === fieldErrors[field]) return;
+    const next = { ...fieldErrors };
+    if (msg) next[field] = msg;
+    else delete next[field];
+    setFieldErrors(next);
+    if (Object.keys(next).length === 0 && status === "error") {
+      setStatus("idle");
+      setError("");
     }
   }
 
@@ -173,6 +207,9 @@ export default function Register() {
               id="register-form"
               key={kind}
               onSubmit={onSubmit}
+              onBlur={(e: FocusEvent<HTMLFormElement>) => recheck(e.target, false)}
+              onChange={(e) => recheck(e.target, true)}
+              noValidate
               aria-busy={sending}
               className="grid grid-cols-2 gap-4 max-[560px]:grid-cols-1"
             >
@@ -265,16 +302,18 @@ export default function Register() {
                 <textarea className={`${input} min-h-28 resize-y`} {...fieldProps("message")} />
                 {fieldError("message")}
               </label>
-              <label className="col-span-full flex items-start gap-3 text-[15px] text-muted">
-                <input
-                  type="checkbox"
-                  name="consent"
-                  required
-                  disabled={sending}
-                  className="mt-0.5 size-5 flex-none accent-green"
-                />
-                I agree to be contacted by email about the {EVENT.shortName}.
-              </label>
+              <div className="col-span-full grid gap-1.5">
+                <label className="flex items-start gap-3 text-[15px] text-muted">
+                  <input
+                    type="checkbox"
+                    {...fieldProps("consent")}
+                    required
+                    className="mt-0.5 size-5 flex-none accent-green"
+                  />
+                  I agree to be contacted by email about the {EVENT.shortName}.
+                </label>
+                {fieldError("consent")}
+              </div>
               <div className="col-span-full flex flex-wrap items-center gap-4">
                 <button
                   type="submit"
