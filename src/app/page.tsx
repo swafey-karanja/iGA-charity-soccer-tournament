@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Teams from "@/components/sections/Teams";
-import Causes from "@/components/sections/Causes";
+// import Causes from "@/components/sections/Causes";
 import Legacy from "@/components/sections/Legacy";
 import Gallery from "@/components/sections/Gallery";
 import Partners from "@/components/sections/Partners";
@@ -25,7 +25,7 @@ export default function Home() {
         <Legacy />
         <Gallery />
         <Partners />
-        {/*<Register />*/}
+        <Register />
         <FinalCta />
       </main>
       <Footer />
