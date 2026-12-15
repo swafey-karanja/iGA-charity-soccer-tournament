@@ -140,7 +140,7 @@ export default function Register() {
             sponsor, fund a project or provide in-kind support.
           </p>
           <p className="mt-3.5 text-muted">
-            Places and team allocation are confirmed by the organising team. We will reply by email.
+            Places and team allocation are confirmed by the organising team.
           </p>
         </div>
 
